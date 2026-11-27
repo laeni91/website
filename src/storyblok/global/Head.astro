@@ -19,6 +19,7 @@ const { data } = await storyblokApi.get('cdn/stories/global/theme', {
 })
 
 const theme = data.story.content
+const siteName = theme.brandName
 
 let oklch = converter('oklch')
 
@@ -114,7 +115,7 @@ const {
   <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
   <link rel="shortcut icon" href="/favicons/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="L'essentiel" />
+  {siteName && <meta name="apple-mobile-web-app-title" content={siteName} />}
   <link rel="manifest" href="/favicons/site.webmanifest" />
 
   {title && <meta property="og:title" content={title} />}
@@ -124,7 +125,7 @@ const {
 
   {description && <meta property="og:description" content={description} />}
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:site_name" content="huitquatre" />
+  {siteName && <meta property="og:site_name" content={siteName} />}
   {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
 
   <meta name="twitter:dnt" content="on" />
