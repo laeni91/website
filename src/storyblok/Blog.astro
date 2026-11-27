@@ -31,7 +31,7 @@ const { blok } = Astro.props
             {
               blok.creationDate && (
                 <p class="text-sm font-bold uppercase text-accent">
-                  <time datetime={blok.creationDate}>{new Date(blok.creationDate).toLocaleDateString()}</time>
+                  <time datetime={blok.creationDate}>{new Date(blok.creationDate).toLocaleDateString('fr-FR')}</time>
                 </p>
               )
             }
